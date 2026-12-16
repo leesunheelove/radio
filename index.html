@@ -15,10 +15,10 @@
       background-color: #f7f8fa;
       color: #222;
       line-height: 1.5;
-      padding: 16px;
+      padding: 14px;
     }
     .container {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 16px;
@@ -35,7 +35,7 @@
     }
     .crayon-title {
       font-family: "Nanum Pen Script", "KyoboHand", "Comic Sans MS", cursive, sans-serif;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 800;
       color: #ff6b2b;
       text-shadow: 1px 1px 0px #ffd1b3;
@@ -61,10 +61,10 @@
     .clock-box {
       text-align: center;
       background: #f1f3f5;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #333;
       margin-bottom: 16px;
     }
@@ -89,8 +89,8 @@
       flex-wrap: wrap;
     }
     .song-btn {
-      flex: 1 1 130px;
-      padding: 10px 12px;
+      flex: 1 1 135px;
+      padding: 10px 10px;
       border-radius: 10px;
       border: 1.5px solid #ff922b;
       background: #fff;
@@ -113,7 +113,7 @@
     }
     .schedule-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .schedule-tz {
       font-size: 12px;
@@ -126,12 +126,12 @@
     }
     .view-tab {
       flex: 1;
-      padding: 8px;
+      padding: 9px 6px;
       border: 1px solid #dee2e6;
       border-radius: 8px;
       background: #f8f9fa;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #495057;
       cursor: pointer;
     }
@@ -140,11 +140,34 @@
       color: #fff;
       border-color: #343a40;
     }
+    .filter-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 2px;
+    }
+    .station-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #dee2e6;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: #495057;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .station-btn.active {
+      background: #ff7b29;
+      color: #fff;
+      border-color: #ff7b29;
+    }
     .day-tabs {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .day-btn {
       padding: 7px 0;
@@ -152,7 +175,7 @@
       border-radius: 8px;
       background: #fff;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #495057;
       cursor: pointer;
     }
@@ -161,10 +184,16 @@
       color: #fff;
       border-color: #ff7b29;
     }
+    .count-bar {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+      text-align: right;
+    }
     .program-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 16px;
     }
     .program-card {
@@ -177,8 +206,13 @@
       gap: 10px;
       background: #fff;
     }
+    .program-card.is-live {
+      border-color: #ff922b;
+      background: #fffaf5;
+    }
     .program-info {
       flex: 1;
+      min-width: 0;
     }
     .program-time {
       font-size: 12px;
@@ -190,16 +224,21 @@
       font-size: 15px;
       font-weight: 700;
       color: #212529;
+      word-break: keep-all;
     }
     .program-station {
       font-size: 12px;
       color: #868e96;
       margin-top: 2px;
     }
+    /* 빨간 중요 글씨 및 배지 완전 숨김 */
+    .important,
     .important-badge,
     .badge-important,
-    .red-highlight,
-    .highlight-red {
+    .red-badge,
+    .red-text,
+    .highlight-red,
+    [data-important="true"] {
       display: none !important;
     }
     .sms-btn {
@@ -213,7 +252,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .sms-btn.disabled {
+    .sms-btn.upcoming {
+      background: #495057;
+      color: #fff;
+    }
+    .sms-btn.ended {
       background: #dee2e6;
       color: #868e96;
     }
@@ -337,13 +380,22 @@
     </div>
 
     <div class="schedule-header">
-      <div class="schedule-title">📻 라디오 편성표</div>
+      <div class="schedule-title">📻 라디오 편성표 (총 54개 프로그램)</div>
       <div class="schedule-tz">KST · 한국 시간</div>
     </div>
 
     <div class="view-tabs">
-      <button type="button" class="view-tab active" id="tabLive">현재 / 다음 방송 보기</button>
-      <button type="button" class="view-tab" id="tabAll">요일별 전체 보기</button>
+      <button type="button" class="view-tab active" id="tabAll">전체 방송 보기 (54개)</button>
+      <button type="button" class="view-tab" id="tabLive">현재 · 다음 방송만</button>
+    </div>
+
+    <div class="filter-row" id="stationFilters">
+      <button type="button" class="station-btn active" data-group="ALL">전체 방송국</button>
+      <button type="button" class="station-btn" data-group="KBS">KBS</button>
+      <button type="button" class="station-btn" data-group="MBC">MBC</button>
+      <button type="button" class="station-btn" data-group="SBS">SBS</button>
+      <button type="button" class="station-btn" data-group="CBS">CBS</button>
+      <button type="button" class="station-btn" data-group="TBS">TBS · 경인 · 기타</button>
     </div>
 
     <div class="day-tabs" id="dayTabs">
@@ -356,12 +408,14 @@
       <button type="button" class="day-btn" data-day="6">토</button>
     </div>
 
+    <div class="count-bar" id="countBar">총 0개 방송 표시 중</div>
+
     <div class="program-list" id="programList"></div>
 
     <div class="footnote-box">
       ※ 단문 50원, 장문 100원의 정보이용료가 발생합니다.<br />
       ※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송 편성과 다를 수 있습니다.<br />
-      ※ 방송 중이 아닌 시간에는 버튼이 '신청 대기' 또는 '방송 종료'로 표시됩니다.
+      ※ 버튼을 누르면 문자 앱이 열리며, 방송 시간 외에도 미리 신청 문자를 보낼 수 있습니다.
     </div>
 
     <a class="cafe-link-btn" href="https://m.cafe.daum.net/skysunny/_rec" target="_blank" rel="noopener noreferrer">
@@ -387,16 +441,70 @@
 
   <script>
     const programs = [
-      { station: "KBS Cool FM", title: "가요광장", number: "#8910", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC FM4U", title: "정오의 희망곡", number: "#8000", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
-      { station: "SBS Power FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
-      { station: "SBS Love FM", title: "뜨거우면 지상렬", number: "#1035", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
-      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS Happy FM", title: "사랑하기 좋은 날", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] }
+      // 새벽 / 아침 시간대 (05:00 ~ 12:00)
+      { group: "MBC", station: "MBC 표준FM", title: "건강한 아침 이진입니다", number: "#8001", start: "05:05", end: "06:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Happy FM", title: "음악이 있는 풍경 이정민입니다", number: "#1061", start: "05:00", end: "07:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "이인권의 펀펀투데이", number: "#1077", start: "05:00", end: "07:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "정민아의 어메이징 그레이스", number: "#9390", start: "06:00", end: "07:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "세상을 여는 아침 안주희입니다", number: "#8000", start: "06:00", end: "07:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "조정식의 FM대행진", number: "#8910", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "굿모닝FM 테이입니다", number: "#8000", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "김영철의 파워FM", number: "#1077", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "그대와 여는 아침 김용신입니다", number: "#9390", start: "07:00", end: "09:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Happy FM", title: "주현미의 러브레터", number: "#1061", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "이현우의 음악앨범", number: "#8910", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "여성시대 양희은, 김일중입니다", number: "#8001", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "오늘아침 윤상입니다", number: "#8000", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "아름다운 이 아침 봉태규입니다", number: "#1077", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Love FM", title: "이숙영의 러브FM", number: "#1035", start: "09:05", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "아름다운 당신에게 김정원입니다", number: "#9390", start: "09:00", end: "11:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "박명수의 라디오쇼", number: "#8910", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "안녕하세요 이문세입니다", number: "#8001", start: "11:05", end: "12:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "브런치카페 이석훈입니다", number: "#8000", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "박하선의 씨네타운", number: "#1077", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "신지혜의 영화음악", number: "#9390", start: "11:00", end: "12:00", days: [0,1,2,3,4,5,6] },
+
+      // 낮 / 오후 시간대 (12:00 ~ 18:00)
+      { group: "KBS", station: "KBS Happy FM", title: "임백천의 백뮤직", number: "#1061", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "이은지의 가요광장", number: "#8910", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "손태진의 트로트 라디오", number: "#8001", start: "12:20", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "정오의 희망곡 김신영입니다", number: "#8000", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "12시엔 주현영", number: "#1077", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Love FM", title: "유민상의 배고픈 라디오", number: "#1035", start: "12:05", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "12시에 만납시다 이수영입니다", number: "#9390", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { group: "TBS", station: "TBS FM", title: "최일구의 허리케인 라디오", number: "#0951", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Happy FM", title: "은가은의 빛나는 트로트", number: "#1061", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "하하의 슈퍼라디오", number: "#8910", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "박준형, 박영진의 2시만세", number: "#8001", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "두시의 데이트 안영미입니다", number: "#8000", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Love FM", title: "그대의 밤, 정엽입니다 / 낮엔 박세미", number: "#1035", start: "14:05", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "한동준의 FM POPS", number: "#9390", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Happy FM", title: "이본의 라라랜드", number: "#1061", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "윤정수, 남창희의 미스터 라디오", number: "#8910", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "정선희, 문천식의 지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "완벽한 하루 이상순입니다", number: "#8000", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "황제성의 황제파워", number: "#1077", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Love FM", title: "뜨거우면 지상렬", number: "#1035", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "박승화의 가요속으로", number: "#9390", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
+
+      // 저녁 / 심야 시간대 (18:00 ~ 24:00)
+      { group: "KBS", station: "KBS Happy FM", title: "사랑하기 좋은 날 이금희입니다", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { group: "KBS", station: "KBS Cool FM", title: "오마이걸 효정의 볼륨을 높여요", number: "#8910", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "배철수의 음악캠프", number: "#8000", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "박소현의 러브게임", number: "#1077", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "배미향의 저녁스케치", number: "#9390", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC 표준FM", title: "박정아의 별이 빛나는 밤에", number: "#8001", start: "20:05", end: "22:00", days: [0,1,2,3,4,5,6] },
+      { group: "MBC", station: "MBC FM4U", title: "김이나의 별이 빛나는 밤에", number: "#8000", start: "22:00", end: "24:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "권은비의 영스트리트", number: "#1077", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
+      { group: "SBS", station: "SBS Power FM", title: "배성재의 텐", number: "#1077", start: "22:00", end: "23:00", days: [0,1,2,3,4,5,6] },
+      { group: "CBS", station: "CBS 음악FM", title: "김현주의 행복한 동행", number: "#9390", start: "20:00", end: "22:00", days: [0,1,2,3,4,5,6] },
+      { group: "TBS", station: "경인방송 iFM", title: "박현준의 라디오 가가", number: "#9070", start: "12:10", end: "14:00", days: [0,1,2,3,4,5,6] }
     ];
 
     let selectedSong = "이제야 사랑이 보이네";
-    let viewMode = "live";
+    let viewMode = "all";
+    let selectedGroup = "ALL";
     let selectedDay = new Date().getDay();
     let currentSmsNumber = "#8910";
     let currentSmsText = "";
@@ -433,7 +541,7 @@
       return "ended";
     }
 
-    function openSms(number, title) {
+    function openSms(number) {
       currentSmsNumber = number;
       currentSmsText = `이선희 - ${selectedSong} 신청합니다!`;
       document.getElementById("modalNumber").textContent = currentSmsNumber;
@@ -448,37 +556,43 @@
 
     function renderPrograms() {
       const listEl = document.getElementById("programList");
+      const countEl = document.getElementById("countBar");
       listEl.innerHTML = "";
       const kst = getKSTNow();
       const nowMin = kst.getHours() * 60 + kst.getMinutes();
 
-      const filtered = programs.filter((p) => {
-        if (!p.days.includes(selectedDay)) return false;
-        if (viewMode === "live") {
-          const st = getStatus(p, nowMin);
-          return st === "live" || st === "upcoming";
-        }
-        return true;
-      });
+      const filtered = programs
+        .filter((p) => {
+          if (!p.days.includes(selectedDay)) return false;
+          if (selectedGroup !== "ALL" && p.group !== selectedGroup) return false;
+          if (viewMode === "live") {
+            const st = getStatus(p, nowMin);
+            return st === "live" || st === "upcoming";
+          }
+          return true;
+        })
+        .sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+
+      countEl.textContent = `총 ${filtered.length}개 방송 표시 중`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div style="text-align:center;color:#868e96;padding:20px 0;font-size:14px;">표시할 방송 일정이 없습니다.</div>';
+        listEl.innerHTML = '<div style="text-align:center;color:#868e96;padding:24px 0;font-size:14px;">표시할 방송 일정이 없습니다.</div>';
         return;
       }
 
       filtered.forEach((p) => {
         const st = getStatus(p, nowMin);
         const card = document.createElement("div");
-        card.className = "program-card";
+        card.className = st === "live" ? "program-card is-live" : "program-card";
 
         let btnText = "문자 신청";
         let btnClass = "sms-btn";
         if (st === "upcoming") {
           btnText = "신청 대기";
-          btnClass = "sms-btn disabled";
+          btnClass = "sms-btn upcoming";
         } else if (st === "ended") {
           btnText = "방송 종료";
-          btnClass = "sms-btn disabled";
+          btnClass = "sms-btn ended";
         }
 
         card.innerHTML = `
@@ -491,7 +605,7 @@
         `;
 
         card.querySelector("button").addEventListener("click", () => {
-          openSms(p.number, p.title);
+          openSms(p.number);
         });
 
         listEl.appendChild(card);
@@ -506,6 +620,13 @@
       });
     });
 
+    document.getElementById("tabAll").addEventListener("click", () => {
+      viewMode = "all";
+      document.getElementById("tabAll").classList.add("active");
+      document.getElementById("tabLive").classList.remove("active");
+      renderPrograms();
+    });
+
     document.getElementById("tabLive").addEventListener("click", () => {
       viewMode = "live";
       document.getElementById("tabLive").classList.add("active");
@@ -513,11 +634,13 @@
       renderPrograms();
     });
 
-    document.getElementById("tabAll").addEventListener("click", () => {
-      viewMode = "all";
-      document.getElementById("tabAll").classList.add("active");
-      document.getElementById("tabLive").classList.remove("active");
-      renderPrograms();
+    document.querySelectorAll(".station-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".station-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGroup = btn.dataset.group;
+        renderPrograms();
+      });
     });
 
     document.querySelectorAll(".day-btn").forEach((btn) => {
