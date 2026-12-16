@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이선희 라디오 원클릭(홍당무 가족 전용)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #f7f8fa;
+      color: #222;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      padding: 20px 16px 28px;
+    }
+    .header-box {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff5eb 0%, #ffe8d6 100%);
+      border: 2px dashed #ff8c42;
+      margin-bottom: 14px;
+    }
+    .crayon-title {
+      font-family: "Nanum Pen Script", "KyoboHand", "Comic Sans MS", cursive, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ff6b2b;
+      text-shadow: 1px 1px 0px #ffd1b3;
+      letter-spacing: -0.5px;
+    }
+    .crayon-sub {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e8590c;
+      background: #fff;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #ffa94d;
+    }
+    .notice-fee {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .clock-box {
+      text-align: center;
+      background: #f1f3f5;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+    }
+    .song-section {
+      background: #fff9f5;
+      border: 1px solid #ffd8be;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .song-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d9480f;
+      margin-bottom: 10px;
+    }
+    .song-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .song-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #ff922b;
+      background: #fff;
+      color: #d9480f;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .song-btn.active {
+      background: #ff7b29;
+      color: #fff;
+      border-color: #ff7b29;
+    }
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .schedule-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .schedule-tz {
+      font-size: 12px;
+      color: #888;
+    }
+    .view-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .view-tab {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      background: #f8f9fa;
+      font-size: 13px;
+      font-weight: 600;
+      color: #495057;
+      cursor: pointer;
+    }
+    .view-tab.active {
+      background: #343a40;
+      color: #fff;
+      border-color: #343a40;
+    }
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .day-btn {
+      padding: 7px 0;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #495057;
+      cursor: pointer;
+    }
+    .day-btn.active {
+      background: #ff7b29;
+      color: #fff;
+      border-color: #ff7b29;
+    }
+    .program-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .program-card {
+      border: 1px solid #e9ecef;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+    .program-info {
+      flex: 1;
+    }
+    .program-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff6b2b;
+      margin-bottom: 2px;
+    }
+    .program-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #212529;
+    }
+    .program-station {
+      font-size: 12px;
+      color: #868e96;
+      margin-top: 2px;
+    }
+    /* 중요 빨간색 표시 숨김 처리 */
+    .important-badge,
+    .badge-important,
+    .red-highlight,
+    .highlight-red {
+      display: none !important;
+    }
+    .sms-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #ff7b29;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sms-btn.disabled {
+      background: #dee2e6;
+      color: #868e96;
+    }
+    .footnote-box {
+      font-size: 12px;
+      color: #868e96;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    .cafe-link-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fff3bf;
+      border: 1.5px solid #fcc419;
+      color: #5c3c00;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .cafe-link-btn:hover {
+      background: #ffec99;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #212529;
+    }
+    .modal-desc {
+      font-size: 13px;
+      color: #495057;
+      margin-bottom: 12px;
+    }
+    .modal-info-box {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .modal-info-box p {
+      margin-bottom: 6px;
+    }
+    .modal-info-box p:last-child {
+      margin-bottom: 0;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-btn.primary {
+      background: #ff7b29;
+      color: #fff;
+    }
+    .modal-btn.secondary {
+      background: #e9ecef;
+      color: #343a40;
+    }
+    .modal-btn.close {
+      background: #fff;
+      border: 1px solid #dee2e6;
+      color: #495057;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-box">
+      <div class="crayon-title">이선희 라디오 원클릭</div>
+      <div class="crayon-sub">(홍당무 가족 전용)</div>
+    </div>
+
+    <div class="notice-fee">※ 단문 50원, 장문 100원 정보이용료가 발생합니다.</div>
+
+    <div class="clock-box" id="clockBox">현재 시각 로딩 중...</div>
+
+    <div class="song-section">
+      <div class="song-label">현재 신청곡 선택</div>
+      <div class="song-buttons" id="songButtons">
+        <button type="button" class="song-btn active" data-song="인연">인연</button>
+        <button type="button" class="song-btn" data-song="그 중에 그대를 만나">그 중에 그대를 만나</button>
+      </div>
+    </div>
+
+    <div class="schedule-header">
+      <div class="schedule-title">📻 라디오 편성표</div>
+      <div class="schedule-tz">KST · 한국 시간</div>
+    </div>
+
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" id="tabLive">현재 / 다음 방송 보기</button>
+      <button type="button" class="view-tab" id="tabAll">요일별 전체 보기</button>
+    </div>
+
+    <div class="day-tabs" id="dayTabs">
+      <button type="button" class="day-btn" data-day="0">일</button>
+      <button type="button" class="day-btn" data-day="1">월</button>
+      <button type="button" class="day-btn" data-day="2">화</button>
+      <button type="button" class="day-btn" data-day="3">수</button>
+      <button type="button" class="day-btn" data-day="4">목</button>
+      <button type="button" class="day-btn" data-day="5">금</button>
+      <button type="button" class="day-btn" data-day="6">토</button>
+    </div>
+
+    <div class="program-list" id="programList"></div>
+
+    <div class="footnote-box">
+      ※ 단문 50원, 장문 100원의 정보이용료가 발생합니다.<br />
+      ※ 이 편성표는 팬덤 안내용 일정으로, 실제 방송 편성과 다를 수 있습니다.<br />
+      ※ 방송 중이 아닌 시간에는 버튼이 '신청 대기' 또는 '방송 종료'로 표시됩니다.
+    </div>
+
+    <a class="cafe-link-btn" href="https://m.cafe.daum.net/skysunny/_rec" target="_blank" rel="noopener noreferrer">
+      🧡 이선희 공식팬카페 바로가기(클릭) 🧡
+    </a>
+  </div>
+
+  <div class="modal-backdrop" id="smsModal">
+    <div class="modal-card">
+      <div class="modal-title">문자 신청 안내</div>
+      <div class="modal-desc">문자 앱에서 받는 사람이 안 뜨면 아래 번호와 문구를 복사해 보내주세요!</div>
+      <div class="modal-info-box">
+        <p>받는 번호: <strong id="modalNumber">#8910</strong></p>
+        <p>신청 내용: <strong id="modalMessage">이선희 - 인연 신청합니다!</strong></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn primary" id="reopenSmsBtn">📱 문자 앱 다시 열기</button>
+        <button type="button" class="modal-btn secondary" id="copySmsBtn">📋 번호·문구 복사하기</button>
+        <button type="button" class="modal-btn close" id="closeModalBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      { station: "KBS Cool FM", title: "가요광장", number: "#8910", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC FM4U", title: "정오의 희망곡", number: "#8000", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
+      { station: "SBS Power FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
+      { station: "KBS Happy FM", title: "사랑하기 좋은 날", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
+      { station: "SBS Love FM", title: "뜨거우면 지상렬", number: "#1035", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] }
+    ];
+
+    let selectedSong = "인연";
+    let viewMode = "live";
+    let selectedDay = new Date().getDay();
+    let currentSmsNumber = "#8910";
+    let currentSmsText = "";
+
+    function getKSTNow() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utc + 9 * 3600000);
+    }
+
+    function updateClock() {
+      const kst = getKSTNow();
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const yyyy = kst.getFullYear();
+      const mm = String(kst.getMonth() + 1).padStart(2, "0");
+      const dd = String(kst.getDate()).padStart(2, "0");
+      const hh = String(kst.getHours()).padStart(2, "0");
+      const min = String(kst.getMinutes()).padStart(2, "0");
+      const ss = String(kst.getSeconds()).padStart(2, "0");
+      document.getElementById("clockBox").textContent =
+        `현재 시각: ${yyyy}.${mm}.${dd} (${days[kst.getDay()]}) ${hh}:${min}:${ss}`;
+    }
+
+    function toMinutes(timeStr) {
+      const [h, m] = timeStr.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getStatus(prog, nowMin) {
+      const s = toMinutes(prog.start);
+      const e = toMinutes(prog.end);
+      if (nowMin >= s && nowMin < e) return "live";
+      if (nowMin < s) return "upcoming";
+      return "ended";
+    }
+
+    function openSms(number, title) {
+      currentSmsNumber = number;
+      currentSmsText = `이선희 - ${selectedSong} 신청합니다!`;
+      document.getElementById("modalNumber").textContent = currentSmsNumber;
+      document.getElementById("modalMessage").textContent = currentSmsText;
+      document.getElementById("smsModal").classList.add("open");
+
+      const encodedBody = encodeURIComponent(currentSmsText);
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? "&" : "?";
+      window.location.href = `sms:${encodeURIComponent(currentSmsNumber)}${sep}body=${encodedBody}`;
+    }
+
+    function renderPrograms() {
+      const listEl = document.getElementById("programList");
+      listEl.innerHTML = "";
+      const kst = getKSTNow();
+      const nowMin = kst.getHours() * 60 + kst.getMinutes();
+
+      const filtered = programs.filter((p) => {
+        if (!p.days.includes(selectedDay)) return false;
+        if (viewMode === "live") {
+          const st = getStatus(p, nowMin);
+          return st === "live" || st === "upcoming";
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center;color:#868e96;padding:20px 0;font-size:14px;">표시할 방송 일정이 없습니다.</div>';
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const st = getStatus(p, nowMin);
+        const card = document.createElement("div");
+        card.className = "program-card";
+
+        let btnText = "문자 신청";
+        let btnClass = "sms-btn";
+        if (st === "upcoming") {
+          btnText = "신청 대기";
+          btnClass = "sms-btn disabled";
+        } else if (st === "ended") {
+          btnText = "방송 종료";
+          btnClass = "sms-btn disabled";
+        }
+
+        card.innerHTML = `
+          <div class="program-info">
+            <div class="program-time">${p.start} ~ ${p.end}</div>
+            <div class="program-name">${p.title}</div>
+            <div class="program-station">${p.station} · ${p.number}</div>
+          </div>
+          <button type="button" class="${btnClass}">${btnText}</button>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+          openSms(p.number, p.title);
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".song-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".song-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSong = btn.dataset.song;
+      });
+    });
+
+    document.getElementById("tabLive").addEventListener("click", () => {
+      viewMode = "live";
+      document.getElementById("tabLive").classList.add("active");
+      document.getElementById("tabAll").classList.remove("active");
+      renderPrograms();
+    });
+
+    document.getElementById("tabAll").addEventListener("click", () => {
+      viewMode = "all";
+      document.getElementById("tabAll").classList.add("active");
+      document.getElementById("tabLive").classList.remove("active");
+      renderPrograms();
+    });
+
+    document.querySelectorAll(".day-btn").forEach((btn) => {
+      if (Number(btn.dataset.day) === selectedDay) {
+        btn.classList.add("active");
+      }
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedDay = Number(btn.dataset.day);
+        renderPrograms();
+      });
+    });
+
+    document.getElementById("reopenSmsBtn").addEventListener("click", () => {
+      const encodedBody = encodeURIComponent(currentSmsText);
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? "&" : "?";
+      window.location.href = `sms:${encodeURIComponent(currentSmsNumber)}${sep}body=${encodedBody}`;
+    });
+
+    document.getElementById("copySmsBtn").addEventListener("click", async () => {
+      const copyText = `${currentSmsNumber} / ${currentSmsText}`;
+      try {
+        await navigator.clipboard.writeText(copyText);
+        alert("번호와 신청 문구가 복사되었습니다.");
+      } catch (e) {
+        alert("복사할 내용: " + copyText);
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("smsModal").classList.remove("open");
+    });
+
+    updateClock();
+    renderPrograms();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
