@@ -89,8 +89,7 @@
       flex-wrap: wrap;
     }
     .song-btn {
-      flex: 1;
-      min-width: 120px;
+      flex: 1 1 130px;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid #ff922b;
@@ -197,7 +196,6 @@
       color: #868e96;
       margin-top: 2px;
     }
-    /* 중요 빨간색 표시 숨김 처리 */
     .important-badge,
     .badge-important,
     .red-highlight,
@@ -332,7 +330,8 @@
     <div class="song-section">
       <div class="song-label">현재 신청곡 선택</div>
       <div class="song-buttons" id="songButtons">
-        <button type="button" class="song-btn active" data-song="인연">인연</button>
+        <button type="button" class="song-btn active" data-song="이제야 사랑이 보이네">이제야 사랑이 보이네</button>
+        <button type="button" class="song-btn" data-song="인연">인연</button>
         <button type="button" class="song-btn" data-song="그 중에 그대를 만나">그 중에 그대를 만나</button>
       </div>
     </div>
@@ -376,7 +375,7 @@
       <div class="modal-desc">문자 앱에서 받는 사람이 안 뜨면 아래 번호와 문구를 복사해 보내주세요!</div>
       <div class="modal-info-box">
         <p>받는 번호: <strong id="modalNumber">#8910</strong></p>
-        <p>신청 내용: <strong id="modalMessage">이선희 - 인연 신청합니다!</strong></p>
+        <p>신청 내용: <strong id="modalMessage">이선희 - 이제야 사랑이 보이네 신청합니다!</strong></p>
       </div>
       <div class="modal-actions">
         <button type="button" class="modal-btn primary" id="reopenSmsBtn">📱 문자 앱 다시 열기</button>
@@ -391,12 +390,12 @@
       { station: "KBS Cool FM", title: "가요광장", number: "#8910", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC FM4U", title: "정오의 희망곡", number: "#8000", start: "12:00", end: "14:00", days: [0,1,2,3,4,5,6] },
       { station: "SBS Power FM", title: "두시탈출 컬투쇼", number: "#1077", start: "14:00", end: "16:00", days: [0,1,2,3,4,5,6] },
+      { station: "SBS Love FM", title: "뜨거우면 지상렬", number: "#1035", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] },
       { station: "MBC 표준FM", title: "지금은 라디오 시대", number: "#8001", start: "16:05", end: "18:00", days: [0,1,2,3,4,5,6] },
-      { station: "KBS Happy FM", title: "사랑하기 좋은 날", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] },
-      { station: "SBS Love FM", title: "뜨거우면 지상렬", number: "#1035", start: "16:00", end: "18:00", days: [0,1,2,3,4,5,6] }
+      { station: "KBS Happy FM", title: "사랑하기 좋은 날", number: "#1061", start: "18:00", end: "20:00", days: [0,1,2,3,4,5,6] }
     ];
 
-    let selectedSong = "인연";
+    let selectedSong = "이제야 사랑이 보이네";
     let viewMode = "live";
     let selectedDay = new Date().getDay();
     let currentSmsNumber = "#8910";
